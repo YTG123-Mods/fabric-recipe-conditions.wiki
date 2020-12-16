@@ -54,7 +54,7 @@ So, here's how we do it. Let's take our previous example and add a `conditions` 
 
 As you can see, the `conditions` array is empty. It will have no function.
 
-```json
+```json5
 {
     // ...
     "conditions": [
@@ -67,7 +67,7 @@ As you can see, the `conditions` array is empty. It will have no function.
 Inside a `conditions` array, any one of the Json objects inside of it have to "match" in order for the recipe to load (Effectively performing an `OR` operation).
 
 In this example, I will use the `recipeconditions:mod_loaded` built-in condition to only load the recipe if the mod `campanion` is loaded:
-```json
+```json5
 {
     // ...
     "conditions": [
@@ -79,7 +79,7 @@ In this example, I will use the `recipeconditions:mod_loaded` built-in condition
 ```
 
 Inside a condition object (`{}`), *all* entries have to "match" in order for the object to match (Effectively performing an `AND` operation). That means that you can have multiple conditions:
-```json
+```json5
 {
     // ...
     "conditions": [
@@ -96,7 +96,7 @@ Like I mentioned above,
 > Inside a `conditions` array, any one of the Json objects inside of it have to "match" in order for the recipe to load (Effective performing an `OR` operation).
 
 Let's see it in practice:
-```json
+```json5
 {
     // ...
     "conditions": [
@@ -112,7 +112,7 @@ Let's see it in practice:
 The above recipe will load if the `campanion` mod is loaded, or if the `proton:bluest_ice` item is registered. (They can both be true; this is not an `XOR`).
 
 Now, you may notice, a problem may arise; How can we, for example, require both `campanion` *AND* `optifabric` to be loaded? Well, I have a solution for you:
-```json
+```json5
 {
     // ...
     "conditions": [
