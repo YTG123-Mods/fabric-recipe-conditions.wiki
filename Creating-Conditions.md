@@ -20,7 +20,7 @@ public class MyMod implements ModInitializer {
 }
 ```
 
-You may have noticed that we are assigning a *lambda expression* to the `RecipeCondition` type. Yes, it is a functional interface:
+You may have noticed that we are assigning a *lambda expression* to the `RecipeCondition` type. Yes, it is a functional interface.
 
 The `RecipeCondition` interface:
 ```java
