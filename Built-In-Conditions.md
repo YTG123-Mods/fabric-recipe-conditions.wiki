@@ -46,6 +46,8 @@
 * `recipeconditions:chunk_generator_registered` - Matches if the passed value is a valid `Identifier` of a registered chunk generator.
 * `recipeconditions:structure_processor_registered` - Matches if the passed value is a valid `Identifier` of a registered structure processor.
 * `recipeconditions:structure_pool_element_registered` - Matches if the passed value is a valid `Identifier` of a registered structure pool element.
+* `recipeconditions:registry_registered` - Matches if the passed value is a valid `Identifier` of a registered registry (hahayes).
+    * I don't think it works on itself (passing `minecraft:root`), but I didn't test it.
 
 ## Special Conditions
 * `recipeconditions:empty` - This is reserved for the mod's use and always matches.
