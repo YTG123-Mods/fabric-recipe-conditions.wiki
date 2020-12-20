@@ -124,6 +124,19 @@ Now, you may notice, a problem may arise; How can we require both `campanion` *A
 ```
 The above recipe will only load if both `campanion` *AND* `optifabric` are loaded mods.
 
+"But how can I require optifabric *not* to be loaded?", you may ask. Here's how:
+```json5
+{
+    // ...
+    "conditions": [
+        {
+            "recipeconditions:mod_loaded": "!optifabric"
+        }
+    ]
+}
+```
+This works inside arrays as well as single strings.
+
 ## Which Conditions are Available to Me?
 There is a list of built-in conditions [here](Built-In-Conditions).<br/>
 You can also [create your own conditions](Creating-Conditions) using a [Fabric](https://fabricmc.net/) mod.
