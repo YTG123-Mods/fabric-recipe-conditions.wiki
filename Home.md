@@ -7,4 +7,4 @@ Welcome to the Fabric Recipe Conditions wiki! You'll find some info here!
 
 ## Where to start?
 * Datapack/Modpack developers - [Using conditions](Using-Conditions)
-* Mod Developers - [Creating conditions](Creating-Conditions)
+* Mod Developers - [Import Recipe Conditions into Your Mod](Importing-into-Your-Mod) so you can [Create Conditions](Creating-Conditions)

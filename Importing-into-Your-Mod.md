@@ -7,6 +7,6 @@ maven {
 
 and add the following in the `dependencies` block:
 ```groovy
-include(modImplementation("io.github.ytg1234:recipeconditions:<version>"))
+include(modImplementation("io.github.ytg1234:fabric-recipe-conditions:<version>"))
 ```
 The current latest version is `0.2.0`
