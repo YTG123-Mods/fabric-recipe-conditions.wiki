@@ -130,12 +130,74 @@ The above recipe will only load if both `campanion` *AND* `optifabric` are loade
     // ...
     "conditions": [
         {
-            "recipeconditions:mod_loaded": "!optifabric"
+            "!recipeconditions:mod_loaded": "optifabric"
         }
     ]
 }
 ```
-This works inside arrays as well as single strings.
+You can reverse any condition.
+
+### Advanced Conditions
+Some conditions may use a parameter type that is not a Json string. That is, it can be any Json element (which includes numbers as well as objects and arrays).
+
+An example of a condition like this is `recipeconditions:mod_loaded_advanced`, which accepts a Json object. Let's see how we can use it:
+```json5
+{
+    // ...
+    "conditions": [
+        {
+            "recipeconditions:mod_loaded_advanced": {
+                "id": "fabric",
+                "version": "0.28.3+1.16"
+            }
+        }
+    ]
+}
+```
+You can, of course, reverse this conditions by adding a `!` to the condition name. This condition *should* support version comparison (e. g. `>=2.0.1` as the version) but I haven't tested it.
+
+As with all condition types, you can use an array to require all elements inside to match;
+```json5
+{
+    // ...
+    "conditions": [
+        {
+            "recipeconditions:mod_loaded_advanced": [
+                {
+                    "id": "fabric",
+                    "version": "0.28.3+1.16"
+                },
+                {
+                    "id": "fabricloader",
+                    "version": "0.10.8"
+                }
+            ]
+        }
+    ]
+}
+```
+This recipe will only load if Fabric API is loaded and the used version is `0.28.3+1.16` *AND* Fabric Loader's used version is `0.10.8`.
+
+#### Arrays
+If you're a thinker, you probably realized that a condition accepting arrays isn't really possible, since arrays perform and `AND` operation on all values inside.
+
+I thought of this as well, and here is the solution:
+```json5
+{
+    // ...
+    "conditions": [
+        {
+            "example:example_array_conditions": [[
+                "a",
+                "b",
+                "c",
+                "d"
+            ]]
+        }
+    ]
+}
+```
+Yep. It's just arrays inside arrays. There are currently no built-in conditions using arrays, maybe there will be soon™.
 
 ## Which Conditions are Available to Me?
 There is a list of built-in conditions [here](Built-In-Conditions).<br/>
