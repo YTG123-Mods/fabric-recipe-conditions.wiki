@@ -22,4 +22,4 @@ Kotlin:
 include(modImplementation("io.github.ytg1234", "fabric-recipe-conditions", "<version>"))
 ```
 
-The current latest version is `0.3.0`
+The current latest version is `0.4.0`

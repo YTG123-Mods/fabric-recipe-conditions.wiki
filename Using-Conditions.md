@@ -29,7 +29,7 @@ This is a fairly basic crafting recipe and if you don't understand it you should
 ### Adding Conditions
 Fabric Recipe Conditions has a few built-in conditions, including checking for a loaded mod and checking if a certain identifier is registered (all current vanilla registries, at the time of writing).
 
-So, here's how we do it. Let's take our previous example and add a `conditions` array:
+So, here's how we do it. Let's take our previous example and add a `frc:conditions` array:
 ```json
 {
     "type": "minecraft:crafting_shaped",
@@ -45,32 +45,32 @@ So, here's how we do it. Let's take our previous example and add a `conditions` 
         "item": "minecraft:beacon",
         "count": 1
     },
-    "conditions": [
+    "frc:conditions": [
 
     ]
 }
 ```
 (To reduce page size, from now on I will use `...`s)
 
-As you can see, the `conditions` array is empty. It will have no function.
+As you can see, the `frc:conditions` array is empty. It will have no function.
 
 ```json5
 {
     // ...
-    "conditions": [
+    "frc:conditions": [
         {
 
         }
     ]
 }
 ```
-In a `conditions` array, at least one of the Json objects inside have to match in order for the recipe to load (Effectively performing an `OR` operation).
+In a `frc:conditions` array, at least one of the Json objects inside have to match in order for the recipe to load (Effectively performing an `OR` operation).
 
 We will use the `recipeconditions:mod_loaded` built-in condition to only load the recipe if the mod `campanion` is loaded:
 ```json5
 {
     // ...
-    "conditions": [
+    "frc:conditions": [
         {
             "recipeconditions:mod_loaded": "campanion"
         }
@@ -82,7 +82,7 @@ Inside a condition object (`{}`), *all* entries have to match in order for the o
 ```json5
 {
     // ...
-    "conditions": [
+    "frc:conditions": [
         {
             "recipeconditions:mod_loaded": "campanion",
             "recipeconditions:item_registered": "proton:bluest_ice"
@@ -93,13 +93,13 @@ Inside a condition object (`{}`), *all* entries have to match in order for the o
 For the above recipe to load, the `campanion` mod has to be loaded, and `proton:bluest_ice` must be a registered item.
 
 Like I mentioned above,
-> Inside a `conditions` array, any one of the Json objects inside of it have to "match" in order for the recipe to load (Effective performing an `OR` operation).
+> Inside a `frc:conditions` array, any one of the Json objects inside of it have to "match" in order for the recipe to load (Effective performing an `OR` operation).
 
 Let's see it in practice:
 ```json5
 {
     // ...
-    "conditions": [
+    "frc:conditions": [
         {
             "recipeconditions:mod_loaded": "campanion"
         },
@@ -115,7 +115,7 @@ Now, you may notice, a problem may arise; How can we require both `campanion` *A
 ```json5
 {
     // ...
-    "conditions": [
+    "frc:conditions": [
         {
             "recipeconditions:mod_loaded": ["campanion", "optifabric"]
         }
@@ -128,7 +128,7 @@ The above recipe will only load if both `campanion` *AND* `optifabric` are loade
 ```json5
 {
     // ...
-    "conditions": [
+    "frc:conditions": [
         {
             "!recipeconditions:mod_loaded": "optifabric"
         }
@@ -144,7 +144,7 @@ An example of a condition like this is `recipeconditions:mod_loaded_advanced`, w
 ```json5
 {
     // ...
-    "conditions": [
+    "frc:conditions": [
         {
             "recipeconditions:mod_loaded_advanced": {
                 "id": "fabric",
@@ -160,7 +160,7 @@ As with all condition types, you can use an array to require all elements inside
 ```json5
 {
     // ...
-    "conditions": [
+    "frc:conditions": [
         {
             "recipeconditions:mod_loaded_advanced": [
                 {
@@ -185,7 +185,7 @@ I thought of this as well, and here is the solution:
 ```json5
 {
     // ...
-    "conditions": [
+    "frc:conditions": [
         {
             "example:example_array_conditions": [[
                 "a",
